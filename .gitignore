@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Données téléchargées (regénérées au 1er lancement) — trop volumineuses
+data/torchvision/
+
+# Journaux d'exécution et fichiers temporaires de build
+outputs/run_all.log
+_rapport_combined.md
+_rapport.html
+_pdfcheck/
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

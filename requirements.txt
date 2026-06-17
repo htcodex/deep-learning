@@ -1,0 +1,11 @@
+# Dépendances du projet (Python 3.10+)
+# Installation CPU recommandée :
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements.txt
+torch>=2.0
+torchvision>=0.15
+scikit-learn>=1.2
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+seaborn>=0.12

@@ -1,0 +1,122 @@
+i am happy	je suis heureux
+you are happy	tu es heureux
+he is happy	il est heureux
+she is happy	elle est heureuse
+we are happy	nous sommes heureux
+they are happy	ils sont heureux
+i am tired	je suis fatigue
+you are tired	tu es fatigue
+he is tired	il est fatigue
+she is tired	elle est fatiguee
+we are tired	nous sommes fatigues
+they are tired	ils sont fatigues
+i am sick	je suis malade
+you are sick	tu es malade
+he is sick	il est malade
+she is sick	elle est malade
+i am ready	je suis pret
+you are ready	tu es pret
+he is ready	il est pret
+she is ready	elle est prete
+we are ready	nous sommes prets
+they are ready	ils sont prets
+i am hungry	j ai faim
+you are hungry	tu as faim
+he is hungry	il a faim
+she is hungry	elle a faim
+we are hungry	nous avons faim
+they are hungry	ils ont faim
+i am thirsty	j ai soif
+he is thirsty	il a soif
+i am cold	j ai froid
+she is cold	elle a froid
+we are cold	nous avons froid
+i am right	j ai raison
+you are right	tu as raison
+he is right	il a raison
+i am wrong	j ai tort
+you are wrong	tu as tort
+i love you	je t aime
+i love france	j aime la france
+i love music	j aime la musique
+we love music	nous aimons la musique
+they love music	ils aiment la musique
+i like coffee	j aime le cafe
+i like tea	j aime le the
+she likes tea	elle aime le the
+we like coffee	nous aimons le cafe
+i want water	je veux de l eau
+i want bread	je veux du pain
+he wants water	il veut de l eau
+we want bread	nous voulons du pain
+i need help	j ai besoin d aide
+he needs help	il a besoin d aide
+we need help	nous avons besoin d aide
+i have a car	j ai une voiture
+he has a car	il a une voiture
+she has a dog	elle a un chien
+we have a house	nous avons une maison
+they have a house	ils ont une maison
+i have a book	j ai un livre
+she has a book	elle a un livre
+i read a book	je lis un livre
+he reads a book	il lit un livre
+we read books	nous lisons des livres
+i speak french	je parle francais
+you speak french	tu parles francais
+he speaks english	il parle anglais
+we speak english	nous parlons anglais
+they speak french	ils parlent francais
+i eat bread	je mange du pain
+he eats bread	il mange du pain
+we eat fish	nous mangeons du poisson
+i drink water	je bois de l eau
+she drinks tea	elle boit du the
+i go home	je vais a la maison
+he goes home	il va a la maison
+we go to school	nous allons a l ecole
+they go to work	ils vont au travail
+i see the cat	je vois le chat
+she sees the dog	elle voit le chien
+we see the sea	nous voyons la mer
+i open the door	j ouvre la porte
+he opens the window	il ouvre la fenetre
+i close the door	je ferme la porte
+the cat is black	le chat est noir
+the dog is big	le chien est grand
+the house is small	la maison est petite
+the car is red	la voiture est rouge
+the sky is blue	le ciel est bleu
+the water is cold	l eau est froide
+the food is good	la nourriture est bonne
+the book is new	le livre est nouveau
+the city is beautiful	la ville est belle
+the weather is nice	le temps est beau
+it is raining	il pleut
+it is snowing	il neige
+it is hot today	il fait chaud aujourd hui
+it is cold today	il fait froid aujourd hui
+where are you	ou es tu
+where is the station	ou est la gare
+what is your name	comment t appelles tu
+how are you	comment vas tu
+i am fine	je vais bien
+thank you very much	merci beaucoup
+good morning	bonjour
+good evening	bonsoir
+good night	bonne nuit
+see you tomorrow	a demain
+i am a student	je suis etudiant
+she is a teacher	elle est professeur
+he is a doctor	il est medecin
+we are friends	nous sommes amis
+they are brothers	ils sont freres
+my mother is here	ma mere est ici
+my father works	mon pere travaille
+the children play	les enfants jouent
+the birds sing	les oiseaux chantent
+i work every day	je travaille tous les jours
+he sleeps at night	il dort la nuit
+we travel by train	nous voyageons en train
+i buy some bread	j achete du pain
+she sells flowers	elle vend des fleurs

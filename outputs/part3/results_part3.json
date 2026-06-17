@@ -1,0 +1,150 @@
+{
+  "lm_comparison": {
+    "rnn": {
+      "params": 28448,
+      "best_val_ppl": 2.587,
+      "train_time_s": 1.52
+    },
+    "lstm": {
+      "params": 96800,
+      "best_val_ppl": 2.64,
+      "train_time_s": 2.23
+    },
+    "gru": {
+      "params": 74016,
+      "best_val_ppl": 2.152,
+      "train_time_s": 3.35
+    }
+  },
+  "gradient_clipping": {
+    "sans clipping": {
+      "best_val_ppl": 2.784,
+      "max_grad_norm": 3.651,
+      "mean_grad_norm": 0.468
+    },
+    "avec clipping (1.0)": {
+      "best_val_ppl": 2.977,
+      "max_grad_norm": 4.017,
+      "mean_grad_norm": 0.557
+    }
+  },
+  "seq2seq": {
+    "params": 235479,
+    "best_val_ppl": 22.695,
+    "bleu_greedy": 0.2637,
+    "bleu_beam": 0.2616,
+    "exact_match_greedy": 0.0,
+    "exact_match_beam": 0.0,
+    "examples": [
+      {
+        "source": "you are happy",
+        "reference": "tu es heureux",
+        "greedy": "tu es malade",
+        "beam": "tu as faim"
+      },
+      {
+        "source": "he is tired",
+        "reference": "il est fatigue",
+        "greedy": "il est la maison",
+        "beam": "il est malade"
+      },
+      {
+        "source": "she is sick",
+        "reference": "elle est malade",
+        "greedy": "elle est fatiguee",
+        "beam": "elle est fatiguee"
+      },
+      {
+        "source": "i am ready",
+        "reference": "je suis pret",
+        "greedy": "j ai froid",
+        "beam": "j ai froid"
+      },
+      {
+        "source": "she is ready",
+        "reference": "elle est prete",
+        "greedy": "elle est fatiguee",
+        "beam": "elle est fatiguee"
+      },
+      {
+        "source": "he is thirsty",
+        "reference": "il a soif",
+        "greedy": "il est la maison",
+        "beam": "il est malade"
+      },
+      {
+        "source": "we love music",
+        "reference": "nous aimons la musique",
+        "greedy": "nous avons une maison",
+        "beam": "nous avons froid"
+      },
+      {
+        "source": "i want water",
+        "reference": "je veux de l eau",
+        "greedy": "j ai la maison",
+        "beam": "j aime la maison"
+      },
+      {
+        "source": "he speaks english",
+        "reference": "il parle anglais",
+        "greedy": "il a la maison",
+        "beam": "il a la maison"
+      },
+      {
+        "source": "i drink water",
+        "reference": "je bois de l eau",
+        "greedy": "j ai une maison",
+        "beam": "j ai une maison"
+      },
+      {
+        "source": "we go to school",
+        "reference": "nous allons a l ecole",
+        "greedy": "nous avons une maison",
+        "beam": "nous avons une maison"
+      },
+      {
+        "source": "i see the cat",
+        "reference": "je vois le chat",
+        "greedy": "j ai une voiture",
+        "beam": "j aime la maison"
+      },
+      {
+        "source": "the food is good",
+        "reference": "la nourriture est bonne",
+        "greedy": "le chien est",
+        "beam": "le chien est"
+      },
+      {
+        "source": "the city is beautiful",
+        "reference": "la ville est belle",
+        "greedy": "il est la",
+        "beam": "il est malade"
+      },
+      {
+        "source": "it is raining",
+        "reference": "il pleut",
+        "greedy": "il est malade",
+        "beam": "il est malade"
+      },
+      {
+        "source": "what is your name",
+        "reference": "comment t appelles tu",
+        "greedy": "il est malade",
+        "beam": "il est malade"
+      },
+      {
+        "source": "i am a student",
+        "reference": "je suis etudiant",
+        "greedy": "j ai un livre",
+        "beam": "j ai un livre"
+      },
+      {
+        "source": "my mother is here",
+        "reference": "ma mere est ici",
+        "greedy": "elle est fatiguee",
+        "beam": "elle est fatiguee"
+      }
+    ]
+  },
+  "device": "CPU"
+}
