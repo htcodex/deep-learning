@@ -1,111 +1,84 @@
-# Projet de fin de module — Deep Learning (EMSI 2025–2026)
+# Projet Deep Learning — EMSI Casablanca 2025–2026
 
-**Conception, implémentation, comparaison et analyse critique de modèles de deep
-learning pour données tabulaires, images et séquences.**
+Projet final du module Deep Learning couvrant trois architectures fondamentales : MLP, CNN et RNN/Seq2Seq, implémentées en PyTorch sur des jeux de données réels.
 
-Ce dépôt contient le code source complet, les scripts exécutables, les sorties
-expérimentales (courbes, tableaux, métriques) et le rapport scientifique
-(`report/RAPPORT.md`) répondant aux trois parties du sujet :
+---
 
-| Partie | Thème | Données | Modèles |
-|-------:|-------|---------|---------|
-| I  | Données tabulaires | Breast Cancer Wisconsin (scikit-learn) | MLP (`nn.Sequential` + classe) |
-| II | Images | Fashion-MNIST (torchvision) | MLP baseline vs CNN type LeNet |
-| III| Séquences / traduction | Corpus parallèle EN→FR + texte (caractères) | RNN / LSTM / GRU + Seq2Seq |
+## Idée générale
 
-## 1. Installation
+Ce projet explore de manière progressive les grandes familles de réseaux de neurones profonds :
+
+- **Partie 1 — MLP** : Perceptron multicouche pour la classification de vins (Wine dataset, scikit-learn). Comparaison de plusieurs configurations d'initialisation (Xavier, Gaussienne, Constante), régularisation L2, early stopping sur validation set, évaluation finale sur test set.
+- **Partie 2 — CNN** : Réseau convolutif (LeNet-5) pour la classification d'images (MNIST). Calcul analytique des dimensions de sortie, expériences sur padding/stride/pooling/filtres/convolution 1×1, comparaison de 6 variantes architecturales.
+- **Partie 3 — RNN / Seq2Seq** : Modèle de langage (RNN/LSTM/GRU) avec mesure de perplexité, puis architecture Seq2Seq encodeur-décodeur avec teacher forcing pour la traduction français→anglais (corpus Tatoeba). Décodage glouton, beam search, score BLEU.
+
+---
+
+## Structure du dépôt
+
+```
+deep-learning/
+│
+├── partie1_MLP.ipynb            # Notebook Partie 1 — MLP (Wine dataset)
+├── partie2_CNN.ipynb            # Notebook Partie 2 — CNN/LeNet-5 (MNIST)
+├── partie3_RNN_Seq2Seq.ipynb    # Notebook Partie 3 — RNN, LSTM, GRU, Seq2Seq
+│
+├── generate_notebooks.py        # Script Python générateur des trois notebooks
+│
+├── requirements.txt             # Dépendances Python
+│
+├── data/                        # Données téléchargées automatiquement au runtime
+│   └── (fra-eng corpus Tatoeba, téléchargé à l'exécution)
+│
+├── models/                      # Poids sauvegardés après entraînement (.pt)
+│
+└── figures/                     # Graphiques générés (courbes loss/accuracy, etc.)
+```
+
+---
+
+## Prérequis et installation
 
 ```bash
-# 1) PyTorch (version CPU)
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-# 2) le reste des dépendances
 pip install -r requirements.txt
 ```
 
-Python 3.10+ recommandé. Aucun GPU n'est requis (tout tourne sur CPU) ; le code
-utilise automatiquement un GPU s'il est disponible (`try_gpu`).
+Versions principales : Python ≥ 3.9, PyTorch ≥ 2.0, torchvision ≥ 0.15, scikit-learn ≥ 1.3, NLTK ≥ 3.8.
 
-## 2. Exécution
+---
 
-```bash
-# Tout le projet (réglages complets)
-python run_all.py
+## Utilisation
 
-# Version rapide (démonstration, moins d'époques)
-python run_all.py --quick
-
-# Ou partie par partie :
-python src/part1_mlp/run_part1.py --epochs 80
-python src/part2_cnn/run_part2.py --epochs 8 --subset 10000
-python src/part3_seq/run_part3.py --lm-epochs 25 --s2s-epochs 150
-```
-
-Les figures, fichiers JSON de métriques et modèles sauvegardés sont écrits dans
-`outputs/part1`, `outputs/part2`, `outputs/part3`.
-
-### Générer le rapport PDF
-
-Le rapport est fourni en **`report/RAPPORT.pdf`** (et en source `report/RAPPORT.md`).
-Pour le régénérer après une nouvelle exécution :
+### Option A — Générer les notebooks depuis le script
 
 ```bash
-python report/build_pdf.py        # nécessite pandoc + un navigateur Chromium (Edge/Chrome)
+python generate_notebooks.py
 ```
 
-Le script assemble le rapport + une annexe embarquant toutes les figures de
-`outputs/`, convertit en HTML autonome via pandoc (math → MathML), puis imprime en
-PDF via un navigateur en mode *headless*. Aucune distribution LaTeX n'est requise.
+Cela (re)génère les trois fichiers `.ipynb` dans le répertoire courant.
 
-## 3. Structure du projet
+### Option B — Exécuter directement les notebooks
 
-```
-projet_deep_learning/
-├── run_all.py                 # orchestrateur des 3 parties
-├── requirements.txt
-├── data/
-│   ├── fra_eng_small.txt      # corpus parallèle anglais→français (fourni)
-│   └── torchvision/           # Fashion-MNIST (téléchargé au 1er lancement)
-├── src/
-│   ├── common/                # utilitaires partagés (device, métriques, tracés)
-│   ├── part1_mlp/             # Partie I — MLP / données tabulaires
-│   ├── part2_cnn/             # Partie II — CNN / images
-│   └── part3_seq/             # Partie III — RNN / LSTM / GRU / Seq2Seq
-├── outputs/                   # figures, métriques, modèles (générés)
-└── report/RAPPORT.md          # rapport scientifique structuré
-```
+Ouvrir chaque notebook dans Jupyter Lab / VS Code et exécuter les cellules dans l'ordre. Les données MNIST et le corpus Tatoeba sont téléchargés automatiquement à la première exécution.
 
-## 4. Détail des modules
+---
 
-### Partie I — `src/part1_mlp/`
-- `data.py` : chargement, nettoyage, split stratifié 60/20/20, standardisation.
-- `models.py` : MLP `nn.Sequential` **et** classe `MLPModule` ; initialisations
-  gaussienne / constante / Xavier ; inspection `named_parameters`/`state_dict`.
-- `train.py` : boucle forward → perte → backward → step.
-- `run_part1.py` : enchaîne toutes les consignes (inits, sauvegarde/rechargement,
-  cohérence device, métriques + matrice de confusion).
+## Points clés par partie
 
-### Partie II — `src/part2_cnn/`
-- `manual_ops.py` : corrélation croisée 2D, max/avg-pooling **codés à la main**,
-  calculs de tailles de sortie, et **vérification numérique vs PyTorch**.
-- `models.py` : `MLPImage` (baseline) et `LeNet` paramétrable (padding, stride,
-  pooling, nombre de filtres, convolution 1×1).
-- `visualize.py` : échantillons, cartes de caractéristiques, filtres appris.
-- `run_part2.py` : MLP vs CNN, étude architecturale, visualisations.
+| Partie | Dataset | Modèle | Métriques |
+|--------|---------|--------|-----------|
+| 1 — MLP | Wine (13 features, 3 classes) | MLP personnalisable | Accuracy (val + test), Loss |
+| 2 — CNN | MNIST (28×28, 10 classes) | LeNet-5 + 5 variantes | Accuracy, nb paramètres |
+| 3 — RNN/Seq2Seq | PTB / Tatoeba fra-eng | RNN·LSTM·GRU + Seq2Seq | Perplexité, BLEU score |
 
-### Partie III — `src/part3_seq/`
-- `vocab.py` : vocabulaire + tokens spéciaux `<pad> <bos> <eos> <unk>`.
-- `data.py` : corpus parallèle (Seq2Seq, niveau mot) et texte (LM, niveau caractère).
-- `lm_models.py` : `RNNLanguageModel` commutable RNN/LSTM/GRU.
-- `seq2seq.py` : encodeur, décodeur conditionnel, perte masquée.
-- `decoding.py` : décodage glouton et **beam search** (pénalisation de longueur).
-- `metrics.py` : perplexité et **BLEU** (implémentation autonome).
-- `train_lm.py` / `train_seq2seq.py` : entraînement, gradient clipping, teacher forcing.
-- `run_part3.py` : comparaison RNN/LSTM/GRU, effet du clipping, Seq2Seq, BLEU.
+---
 
-## 5. Reproductibilité
+## Auteur
 
-Toutes les expériences fixent les graines aléatoires (`common.utils.set_seed`).
-Les jeux Breast Cancer et le corpus parallèle sont fournis/embarqués : les
-parties I et III sont entièrement reproductibles **hors ligne**. La partie II
-télécharge Fashion-MNIST au premier lancement ; en l'absence de réseau, un jeu
-synthétique structuré prend automatiquement le relais.
+| | |
+|---|---|
+| **Étudiant** | Aymen Mahboub |
+| **Module** | Deep Learning |
+| **Encadré par** | Professeur Mossab Batal |
+| **Année** | 2025 — 2026 |
+| **Groupe** | 4IIR-IAD / G2 / Moulay Youssef — EMSI Casablanca |
