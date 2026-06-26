@@ -1,6 +1,13 @@
 # Rapport scientifique — Projet de fin de module *Deep Learning*
 
-**EMSI Casablanca — Filière Informatique — Année universitaire 2025–2026**
+| | |
+|---|---|
+| **Étudiant** | Aymen Mahboub |
+| **Module** | Deep Learning |
+| **Encadré par** | Professeur Mossab Batal |
+| **Année** | 2025 — 2026 |
+| **Groupe** | 4IIR-IAD / G2 / Moulay Youssef — EMSI Casablanca |
+
 **Conception, implémentation, comparaison et analyse critique de modèles de deep
 learning pour données tabulaires, images et séquences.**
 
